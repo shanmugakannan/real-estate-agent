@@ -1,0 +1,9 @@
+# LLM Service Requirements
+fastapi
+uvicorn[standard]
+httpx[http2]
+pydantic
+tenacity
+gunicorn
+google-generativeai
+

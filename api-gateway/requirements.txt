@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+httpx
+pydantic
+python-multipart
+whisper     # optional local STT; install only if you use STT
+TTS         # optional TTS (Coqui) if needed
+gunicorn
+
+

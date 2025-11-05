@@ -1,0 +1,9 @@
+# RAG Service Requirements
+fastapi
+uvicorn[standard]
+pydantic
+chromadb
+sentence-transformers
+python-multipart
+gunicorn
+

@@ -1,0 +1,42 @@
+version: "3.8"
+services:
+  rag-service:
+    build: ./rag-service
+    container_name: rag-service
+    volumes:
+      - chroma_data:/data/chroma
+    ports:
+      - "8001:8001"
+    environment:
+      - CHROMA_DIR=/data/chroma
+    restart: unless-stopped
+
+  llm-service:
+    build: ./llm-service
+    container_name: llm-service
+    ports:
+      - "8002:8002"
+    environment:
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+    restart: unless-stopped
+
+  api-gateway:
+    build: ./api-gateway
+    container_name: api-gateway
+    ports:
+      - "8000:8000"
+    environment:
+      - RAG_URL=http://rag-service:8001
+      - LLM_URL=http://llm-service:8002
+      - STT_ENABLED=true   # enable if you installed whisper
+      - TTS_ENABLED=false
+      - TEMP_DIR=/tmp
+    depends_on:
+      - rag-service
+      - llm-service
+    restart: unless-stopped
+
+volumes:
+  chroma_data:
+
+
